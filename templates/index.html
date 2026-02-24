@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="progress-container">
+    <div class="progress-label">
+        <span>Task Completion</span>
+        <span>{{ progress }}%</span>
+    </div>
+    <div class="progress-bar-bg">
+        <div class="progress-bar-fill" style="width: {{ progress }}%;"></div>
+    </div>
+</div>
+
+<div class="toolbar">
+    <div class="search-box">
+        <span>🔍</span>
+        <input type="text" id="eventSearch" placeholder="Search events...">
+    </div>
+    
+    <div class="filter-actions">
+        <button onclick="generateAgenda()" class="btn btn-share" title="Copy Agenda to Clipboard">📋 Share Agenda</button>
+        
+        <select id="priorityFilter" class="filter-select">
+            <option value="all">All Priorities</option>
+            <option value="high">High Only</option>
+            <option value="medium">Medium Only</option>
+            <option value="low">Low Only</option>
+        </select>
+        
+        <a href="{{ url_for('export_data') }}" class="btn btn-secondary">📥 Export</a>
+        <a href="{{ url_for('create') }}" class="btn btn-primary">+ New Event</a>
+    </div>
+</div>
+
+<div class="event-grid" id="eventGrid">
+    {% for event in events %}
+        <div class="event-card {% if event.completed %}completed-task{% endif %}" 
+            data-title="{{ event.title.lower() }}"
+            data-category="{{ event.category }}"> <div class="card-top">
+                <div class="badge-group">
+                    <span class="priority-badge {{ event.priority|lower }}">{{ event.priority }}</span>
+                    <span class="date-label">📅 {{ event.date.split('T')[0] }}</span>
+                </div>
+                <a href="{{ url_for('toggle_complete', event_id=event.id) }}" class="check-btn">
+                    {{ '✅' if event.completed else '⭕' }}
+                </a>
+            </div>
+            
+            <div class="event-content">
+                <h3>{{ event.title }}</h3>
+                <p class="event-details">{{ event.details }}</p>
+                
+                <div class="event-meta">
+                    <span class="category-info">🏷️ {{ event.category }}</span>
+                    
+                    <div class="actions">
+                        <a href="{{ url_for('update', event_id=event.id) }}" class="btn-icon">✏️</a>
+                        <a href="{{ url_for('delete', event_id=event.id) }}" onclick="confirmDelete(event)" class="btn-icon">🗑️</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+
+
+{% endblock %}

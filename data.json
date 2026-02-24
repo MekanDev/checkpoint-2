@@ -1,0 +1,58 @@
+[
+    {
+        "id": 4,
+        "title": "Q1 Tech Symposium",
+        "date": "2026-02-28T00:14",
+        "attendees": null,
+        "details": "Annual developer conference focusing on AI and Flask integration. Expect 200+ attendees.",
+        "priority": "High",
+        "completed": false,
+        "category": "Work"
+    },
+    {
+        "id": 2,
+        "title": "Marathon Training",
+        "date": "2026-04-24T00:14",
+        "attendees": null,
+        "details": "15km steady run at the city park. Remember to track heart rate and hydration.",
+        "priority": "Medium",
+        "completed": false,
+        "category": "Health"
+    },
+    {
+        "id": 3,
+        "title": "Grandma's 80th Birthday",
+        "date": "2026-04-14T00:17",
+        "category": "Social",
+        "priority": "High",
+        "details": "Family dinner at the Italian bistro. Don't forget to pick up the custom cake at 4 PM!",
+        "completed": false
+    },
+    {
+        "id": 4,
+        "title": "Living Room Painting",
+        "date": "2026-03-07T00:17",
+        "category": "Personal",
+        "priority": "Low",
+        "details": "Buy 2 gallons of \"Sage Green\" paint and masking tape. Move the furniture to the center.",
+        "completed": false
+    },
+    {
+        "id": 5,
+        "title": "Dentist Appointment",
+        "date": "2026-02-27T00:18",
+        "category": "Health",
+        "priority": "Medium",
+        "details": "Routine checkup and cleaning at Central Dental Clinic. No coffee 2 hours before!",
+        "completed": false
+    },
+    {
+        "id": 6,
+        "title": "Friday Night Board Games",
+        "date": "2026-03-27T00:18",
+        "category": "Social",
+        "priority": "Low",
+        "details": "Hosting friends for Settlers of Catan. I need to buy snacks and drinks.",
+        "completed": false
+    }
+]
